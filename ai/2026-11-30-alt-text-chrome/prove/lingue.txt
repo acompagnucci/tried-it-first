@@ -1,0 +1,10 @@
+availability() con en: available
+availability() con it: unavailable
+availability() con es: available
+availability() con de: available
+availability() con fr: available
+availability() con ja: available
+create() con it: NotSupportedError: The requested language options are not supported.
+create() con en e la domanda "Rispondi in italiano: cos'è un alt text? Una frase.":
+Un alt text è una breve descrizione testuale di un'immagine, utilizzata per renderla accessibile agli utenti con disabilità visive e per fornire un contesto utile anche in caso di caricamento errato.
+

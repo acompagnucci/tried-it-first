@@ -1,0 +1,14 @@
+{
+  "name": "alt-text-chrome",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "screenshot": "node genera-screenshot.mjs",
+    "prova": "node prova.mjs",
+    "controlla": "node controlla.mjs",
+    "lingue": "node lingue.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.19.0"
+  }
+}

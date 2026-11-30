@@ -1,0 +1,15 @@
+Prompt generico
+  stack-trace  giusti 0 su 30 (eccezione 25, riga 0); a metà 2116 ms e 252 caratteri
+  grafico      giusti 29 su 30 (data 30, valore 29); a metà 2298 ms e 204 caratteri
+  codice       giusti 8 su 30 (classe 13, metodo 21); a metà 2273 ms e 257 caratteri
+  benchmark    giusti 0 su 30 (vincitore 6, punteggio 0); a metà 2339 ms e 270 caratteri
+  docker-ps    giusti 0 su 30 (container 8, stato 2); a metà 2646 ms e 290 caratteri
+  totale       giusti 37 su 150
+
+Prompt guidato
+  stack-trace  giusti 14 su 30 (eccezione 27, riga 17); a metà 2765 ms e 276 caratteri
+  grafico      giusti 30 su 30 (data 30, valore 30); a metà 2092 ms e 152 caratteri
+  codice       giusti 17 su 30 (classe 23, metodo 24); a metà 2260 ms e 238 caratteri
+  benchmark    giusti 8 su 30 (vincitore 10, punteggio 11); a metà 2203 ms e 157 caratteri
+  docker-ps    giusti 10 su 30 (container 10, stato 30); a metà 2210 ms e 202 caratteri
+  totale       giusti 79 su 150

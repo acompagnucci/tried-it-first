@@ -1,0 +1,402 @@
+[
+  {
+    "file": "stack-trace-01.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "NullPointerException",
+      "riga": "83"
+    }
+  },
+  {
+    "file": "stack-trace-02.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "IllegalStateException",
+      "riga": "276"
+    }
+  },
+  {
+    "file": "stack-trace-03.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "DateTimeParseException",
+      "riga": "77"
+    }
+  },
+  {
+    "file": "stack-trace-04.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "ArithmeticException",
+      "riga": "106"
+    }
+  },
+  {
+    "file": "stack-trace-05.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "ConcurrentModificationException",
+      "riga": "130"
+    }
+  },
+  {
+    "file": "stack-trace-06.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "NumberFormatException",
+      "riga": "226"
+    }
+  },
+  {
+    "file": "stack-trace-07.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "IndexOutOfBoundsException",
+      "riga": "226"
+    }
+  },
+  {
+    "file": "stack-trace-08.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "IllegalArgumentException",
+      "riga": "209"
+    }
+  },
+  {
+    "file": "stack-trace-09.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "ClassCastException",
+      "riga": "132"
+    }
+  },
+  {
+    "file": "stack-trace-10.png",
+    "tipo": "stack-trace",
+    "fatti": {
+      "eccezione": "UnsupportedOperationException",
+      "riga": "85"
+    }
+  },
+  {
+    "file": "grafico-01.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Sat 28 Nov",
+      "valore": "1675"
+    }
+  },
+  {
+    "file": "grafico-02.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Thu 19 Nov",
+      "valore": "1903"
+    }
+  },
+  {
+    "file": "grafico-03.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Thu 12 Nov",
+      "valore": "1344"
+    }
+  },
+  {
+    "file": "grafico-04.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Wed 4 Nov",
+      "valore": "2298"
+    }
+  },
+  {
+    "file": "grafico-05.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Tue 27 Oct",
+      "valore": "2228"
+    }
+  },
+  {
+    "file": "grafico-06.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Sun 25 Oct",
+      "valore": "1878"
+    }
+  },
+  {
+    "file": "grafico-07.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Sun 18 Oct",
+      "valore": "950"
+    }
+  },
+  {
+    "file": "grafico-08.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Thu 8 Oct",
+      "valore": "1503"
+    }
+  },
+  {
+    "file": "grafico-09.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Fri 2 Oct",
+      "valore": "2092"
+    }
+  },
+  {
+    "file": "grafico-10.png",
+    "tipo": "grafico",
+    "fatti": {
+      "data": "Tue 22 Sep",
+      "valore": "1076"
+    }
+  },
+  {
+    "file": "codice-01.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "TariffaService",
+      "metodo": "prezzo"
+    }
+  },
+  {
+    "file": "codice-02.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "PrenotazioneService",
+      "metodo": "prenota"
+    }
+  },
+  {
+    "file": "codice-03.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "ListaAttesa",
+      "metodo": "rimuoviScadute"
+    }
+  },
+  {
+    "file": "codice-04.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "StatisticheService",
+      "metodo": "occupazioneMedia"
+    }
+  },
+  {
+    "file": "codice-05.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "Torneo",
+      "metodo": "girone"
+    }
+  },
+  {
+    "file": "codice-06.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "FasciaOraria",
+      "metodo": "da"
+    }
+  },
+  {
+    "file": "codice-07.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "Circolo",
+      "metodo": "aggiungiCampo"
+    }
+  },
+  {
+    "file": "codice-08.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "CacheDisponibilita",
+      "metodo": "postiLiberi"
+    }
+  },
+  {
+    "file": "codice-09.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "NotificheService",
+      "metodo": "ricordaPartita"
+    }
+  },
+  {
+    "file": "codice-10.png",
+    "tipo": "codice",
+    "fatti": {
+      "classe": "RimborsoService",
+      "metodo": "annulla"
+    }
+  },
+  {
+    "file": "benchmark-01.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conArray",
+      "punteggio": "47576"
+    }
+  },
+  {
+    "file": "benchmark-02.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conRicercaBinaria",
+      "punteggio": "40589"
+    }
+  },
+  {
+    "file": "benchmark-03.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conCiclo",
+      "punteggio": "46218"
+    }
+  },
+  {
+    "file": "benchmark-04.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conArray",
+      "punteggio": "49629"
+    }
+  },
+  {
+    "file": "benchmark-05.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conArrayList",
+      "punteggio": "42128"
+    }
+  },
+  {
+    "file": "benchmark-06.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conStream",
+      "punteggio": "53426"
+    }
+  },
+  {
+    "file": "benchmark-07.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conStream",
+      "punteggio": "48993"
+    }
+  },
+  {
+    "file": "benchmark-08.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conArrayList",
+      "punteggio": "59613"
+    }
+  },
+  {
+    "file": "benchmark-09.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conRicercaBinaria",
+      "punteggio": "52354"
+    }
+  },
+  {
+    "file": "benchmark-10.png",
+    "tipo": "benchmark",
+    "fatti": {
+      "vincitore": "conLinkedList",
+      "punteggio": "52424"
+    }
+  },
+  {
+    "file": "docker-ps-01.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-notifiche",
+      "stato": "Restarting"
+    }
+  },
+  {
+    "file": "docker-ps-02.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-notifiche",
+      "stato": "Exited"
+    }
+  },
+  {
+    "file": "docker-ps-03.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-kafka",
+      "stato": "unhealthy"
+    }
+  },
+  {
+    "file": "docker-ps-04.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-gateway",
+      "stato": "Restarting"
+    }
+  },
+  {
+    "file": "docker-ps-05.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-kafka",
+      "stato": "Exited"
+    }
+  },
+  {
+    "file": "docker-ps-06.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-db",
+      "stato": "unhealthy"
+    }
+  },
+  {
+    "file": "docker-ps-07.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-kafka",
+      "stato": "Restarting"
+    }
+  },
+  {
+    "file": "docker-ps-08.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-pagamenti",
+      "stato": "Exited"
+    }
+  },
+  {
+    "file": "docker-ps-09.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-api",
+      "stato": "unhealthy"
+    }
+  },
+  {
+    "file": "docker-ps-10.png",
+    "tipo": "docker-ps",
+    "fatti": {
+      "container": "padel-db",
+      "stato": "Restarting"
+    }
+  }
+]

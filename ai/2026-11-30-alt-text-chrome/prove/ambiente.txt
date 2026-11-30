@@ -1,0 +1,3 @@
+Chrome: Chrome/158.0.8127.88
+Modello: v3Nano 2025.06.30.1229, componente 2025.8.8.1141
+Pagina: Modello pronto, contesto di 9216 token
