@@ -31,3 +31,4 @@ Se qualcosa non funziona, apritemi una issue.
 | 2026-11-25 | java | [1.000.000 USD su un limite di 50.000, e il controllo vede 0: i campi strict di Java 28](java/2026-11-25-campi-strict/) |
 | 2026-11-27 | aws | [Da circa 1.000 invocazioni a 12: il batch da 10.000 di Lambda sulle code SQS FIFO](aws/2026-11-27-batch-fifo/) |
 | 2026-11-30 | ai | [L'alt text dei miei screenshot, scritto da Chrome](ai/2026-11-30-alt-text-chrome/) |
+| 2026-12-05 | aws | [La prima richiesta in 66 ms invece di 1.671: il JWT authorizer nativo di API Gateway](aws/2026-12-05-jwt-authorizer/) |

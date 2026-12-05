@@ -1,0 +1,18 @@
+Lambda authorizer con SnapStart, 1 richieste da 1 utenti, 1 alla volta (2026-12-05T14:05:04.027986427Z)
+Richieste                                    1
+  con risposta 200                           1
+Tempo dal client, la mediana, ms             913
+Tempo dal client, 99 su 100 entro, ms        913
+Tempo dal client, il massimo, ms             913
+
+Latency di API Gateway, richieste            1
+Latency di API Gateway, la mediana, ms       860
+Latency di API Gateway, 99 su 100 entro, ms  860
+Latency di API Gateway, il massimo, ms       860
+Invocazioni dell'authorizer                  1
+  rifiutate per il limite (throttle)         0
+  cold start                                 1
+  Restore Duration, il massimo, ms           568
+Duration, la mediana, ms                     185
+Duration, il massimo, ms                     185
+Durata fatturata in tutto, ms                571

@@ -1,0 +1,14 @@
+Token                                            Lambda   SnapStart  JWT     
+token valido                                     200      200        200     
+token valido, senza "Bearer"                     200      200        200     
+nessun header Authorization                      401      401        401     
+"Bearer ciao"                                    401      401        401     
+scaduto da 10 minuti                             401      401        401     
+nbf tra 10 minuti                                401      401        401     
+aud di un'altra API                              401      401        401     
+iss di un altro identity provider                401      401        401     
+firmato con un'altra chiave, stesso kid          401      401        401     
+sub cambiato dopo la firma                       401      401        401     
+alg none, senza firma                            401      401        401     
+alg HS256 con la chiave pubblica come segreto    401      401        401     
+valido, ma senza lo scope                        403      403        403     

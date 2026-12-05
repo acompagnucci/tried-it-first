@@ -1,0 +1,364 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Tried It First - la stessa API protetta da un Lambda authorizer in Java, dallo stesso
+  authorizer con SnapStart e dal JWT authorizer nativo di API Gateway. L'identity provider
+  è una seconda API, che pubblica il documento di discovery e le chiavi.
+
+Parameters:
+  Jwks:
+    Type: String
+    Description: Il JWKS con la chiave pubblica dell'emittente, lo genera deploy.sh.
+  Audience:
+    Type: String
+    Default: api://spedizioni
+  Scope:
+    Type: String
+    Default: spedizioni:lettura
+
+Globals:
+  Function:
+    Runtime: java21
+    Architectures: [arm64]
+    Handler: spedizioni.Autorizzatore::handleRequest
+    MemorySize: 1024
+    Timeout: 10
+    Environment:
+      Variables:
+        ISSUER: !Sub https://${Emittente}.execute-api.${AWS::Region}.amazonaws.com/idp
+        JWKS_URI: !Sub https://${Emittente}.execute-api.${AWS::Region}.amazonaws.com/idp/jwks.json
+        AUDIENCE: !Ref Audience
+        SCOPE: !Ref Scope
+
+Resources:
+
+  # L'identity provider: discovery e chiavi, due risposte fisse.
+
+  Emittente:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: tried-it-first-emittente
+      EndpointConfiguration:
+        Types: [REGIONAL]
+
+  WellKnown:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Emittente
+      ParentId: !GetAtt Emittente.RootResourceId
+      PathPart: .well-known
+
+  OpenIdConfiguration:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Emittente
+      ParentId: !Ref WellKnown
+      PathPart: openid-configuration
+
+  LeggiOpenIdConfiguration:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Emittente
+      ResourceId: !Ref OpenIdConfiguration
+      HttpMethod: GET
+      AuthorizationType: NONE
+      Integration:
+        Type: MOCK
+        RequestTemplates:
+          application/json: '{"statusCode": 200}'
+        IntegrationResponses:
+          - StatusCode: '200'
+            ResponseTemplates:
+              application/json: !Sub >-
+                {"issuer": "https://${Emittente}.execute-api.${AWS::Region}.amazonaws.com/idp",
+                "jwks_uri": "https://${Emittente}.execute-api.${AWS::Region}.amazonaws.com/idp/jwks.json",
+                "id_token_signing_alg_values_supported": ["RS256"],
+                "response_types_supported": ["token"],
+                "subject_types_supported": ["public"]}
+      MethodResponses:
+        - StatusCode: '200'
+
+  Chiavi:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Emittente
+      ParentId: !GetAtt Emittente.RootResourceId
+      PathPart: jwks.json
+
+  LeggiChiavi:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Emittente
+      ResourceId: !Ref Chiavi
+      HttpMethod: GET
+      AuthorizationType: NONE
+      Integration:
+        Type: MOCK
+        RequestTemplates:
+          application/json: '{"statusCode": 200}'
+        IntegrationResponses:
+          - StatusCode: '200'
+            ResponseTemplates:
+              application/json: !Ref Jwks
+      MethodResponses:
+        - StatusCode: '200'
+
+  EmittenteDeployment:
+    Type: AWS::ApiGateway::Deployment
+    DependsOn: [LeggiOpenIdConfiguration, LeggiChiavi]
+    Properties:
+      RestApiId: !Ref Emittente
+      StageName: idp
+
+  # Gli authorizer Lambda: lo stesso jar, uno con SnapStart.
+
+  LogLambda:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/tried-it-first-autorizzatore
+      RetentionInDays: 1
+
+  AutorizzatoreLambda:
+    Type: AWS::Serverless::Function
+    DependsOn: EmittenteDeployment
+    Properties:
+      FunctionName: tried-it-first-autorizzatore
+      CodeUri: autorizzatore/target/autorizzatore.jar
+      LoggingConfig:
+        LogGroup: !Ref LogLambda
+
+  LogSnapStart:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/tried-it-first-autorizzatore-snapstart
+      RetentionInDays: 1
+
+  AutorizzatoreSnapStart:
+    Type: AWS::Serverless::Function
+    DependsOn: EmittenteDeployment
+    Properties:
+      FunctionName: tried-it-first-autorizzatore-snapstart
+      CodeUri: autorizzatore/target/autorizzatore.jar
+      AutoPublishAlias: attivo
+      SnapStart:
+        ApplyOn: PublishedVersions
+      LoggingConfig:
+        LogGroup: !Ref LogSnapStart
+
+  # L'API delle spedizioni: la stessa risposta fissa dietro quattro percorsi.
+
+  Spedizioni:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: tried-it-first-spedizioni
+      EndpointConfiguration:
+        Types: [REGIONAL]
+
+  ConLambda:
+    Type: AWS::ApiGateway::Authorizer
+    Properties:
+      RestApiId: !Ref Spedizioni
+      Name: lambda
+      Type: TOKEN
+      IdentitySource: method.request.header.Authorization
+      AuthorizerResultTtlInSeconds: 300
+      AuthorizerUri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${AutorizzatoreLambda.Arn}/invocations
+
+  ConSnapStart:
+    Type: AWS::ApiGateway::Authorizer
+    Properties:
+      RestApiId: !Ref Spedizioni
+      Name: snapstart
+      Type: TOKEN
+      IdentitySource: method.request.header.Authorization
+      AuthorizerResultTtlInSeconds: 300
+      AuthorizerUri: !Join
+        - ''
+        - - !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/
+          - !Ref AutorizzatoreSnapStart.Alias
+          - /invocations
+
+  Nativo:
+    Type: AWS::ApiGateway::Authorizer
+    DependsOn: EmittenteDeployment
+    Properties:
+      RestApiId: !Ref Spedizioni
+      Name: nativo
+      Type: JWT
+      IdentitySource: method.request.header.Authorization
+      JwtConfiguration:
+        DefaultAlgorithms: [RS256]
+        Issuers:
+          - Issuer: !Sub https://${Emittente}.execute-api.${AWS::Region}.amazonaws.com/idp
+            Audiences: [!Ref Audience]
+
+  ApiGatewayChiamaLambda:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt AutorizzatoreLambda.Arn
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Spedizioni}/authorizers/${ConLambda}
+
+  ApiGatewayChiamaSnapStart:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref AutorizzatoreSnapStart.Alias
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Spedizioni}/authorizers/${ConSnapStart}
+
+  PercorsoLambda:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !GetAtt Spedizioni.RootResourceId
+      PathPart: lambda
+
+  SpedizioniLambda:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !Ref PercorsoLambda
+      PathPart: spedizioni
+
+  LeggiConLambda:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ResourceId: !Ref SpedizioniLambda
+      HttpMethod: GET
+      AuthorizationType: CUSTOM
+      AuthorizerId: !Ref ConLambda
+      Integration:
+        Type: MOCK
+        RequestTemplates:
+          application/json: '{"statusCode": 200}'
+        IntegrationResponses:
+          - StatusCode: '200'
+            ResponseTemplates:
+              application/json: '{"utente": "$context.authorizer.principalId", "spedizioni": ["SP-1042", "SP-1043"]}'
+      MethodResponses:
+        - StatusCode: '200'
+
+  PercorsoSnapStart:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !GetAtt Spedizioni.RootResourceId
+      PathPart: snapstart
+
+  SpedizioniSnapStart:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !Ref PercorsoSnapStart
+      PathPart: spedizioni
+
+  LeggiConSnapStart:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ResourceId: !Ref SpedizioniSnapStart
+      HttpMethod: GET
+      AuthorizationType: CUSTOM
+      AuthorizerId: !Ref ConSnapStart
+      Integration:
+        Type: MOCK
+        RequestTemplates:
+          application/json: '{"statusCode": 200}'
+        IntegrationResponses:
+          - StatusCode: '200'
+            ResponseTemplates:
+              application/json: '{"utente": "$context.authorizer.principalId", "spedizioni": ["SP-1042", "SP-1043"]}'
+      MethodResponses:
+        - StatusCode: '200'
+
+  PercorsoNativo:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !GetAtt Spedizioni.RootResourceId
+      PathPart: nativo
+
+  SpedizioniNativo:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !Ref PercorsoNativo
+      PathPart: spedizioni
+
+  LeggiConNativo:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ResourceId: !Ref SpedizioniNativo
+      HttpMethod: GET
+      AuthorizationType: JWT
+      AuthorizerId: !Ref Nativo
+      AuthorizationScopes: [!Ref Scope]
+      Integration:
+        Type: MOCK
+        RequestTemplates:
+          application/json: '{"statusCode": 200}'
+        IntegrationResponses:
+          - StatusCode: '200'
+            ResponseTemplates:
+              application/json: '{"utente": $context.authorizer.claims.sub, "spedizioni": ["SP-1042", "SP-1043"]}'
+      MethodResponses:
+        - StatusCode: '200'
+
+  PercorsoSenza:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !GetAtt Spedizioni.RootResourceId
+      PathPart: senza
+
+  SpedizioniSenza:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ParentId: !Ref PercorsoSenza
+      PathPart: spedizioni
+
+  LeggiSenza:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: !Ref Spedizioni
+      ResourceId: !Ref SpedizioniSenza
+      HttpMethod: GET
+      AuthorizationType: NONE
+      Integration:
+        Type: MOCK
+        RequestTemplates:
+          application/json: '{"statusCode": 200}'
+        IntegrationResponses:
+          - StatusCode: '200'
+            ResponseTemplates:
+              application/json: '{"spedizioni": ["SP-1042", "SP-1043"]}'
+      MethodResponses:
+        - StatusCode: '200'
+
+  SpedizioniDeployment:
+    Type: AWS::ApiGateway::Deployment
+    DependsOn: [LeggiConLambda, LeggiConSnapStart, LeggiConNativo, LeggiSenza]
+    Properties:
+      RestApiId: !Ref Spedizioni
+
+  Prova:
+    Type: AWS::ApiGateway::Stage
+    Properties:
+      RestApiId: !Ref Spedizioni
+      DeploymentId: !Ref SpedizioniDeployment
+      StageName: prova
+      MethodSettings:
+        - ResourcePath: /*
+          HttpMethod: '*'
+          MetricsEnabled: true
+
+Outputs:
+  Url:
+    Value: !Sub https://${Spedizioni}.execute-api.${AWS::Region}.amazonaws.com/prova
+  Issuer:
+    Value: !Sub https://${Emittente}.execute-api.${AWS::Region}.amazonaws.com/idp

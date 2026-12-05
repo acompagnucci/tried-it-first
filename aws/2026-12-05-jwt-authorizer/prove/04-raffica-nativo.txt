@@ -1,0 +1,11 @@
+JWT authorizer, 200 richieste partite insieme, da 200 utenti (2026-12-05T14:14:03.524165926Z)
+Richieste                                    200
+  con risposta 200                           200
+Tempo dal client, la mediana, ms             427
+Tempo dal client, 99 su 100 entro, ms        498
+Tempo dal client, il massimo, ms             504
+
+Latency di API Gateway, richieste            200
+Latency di API Gateway, la mediana, ms       2
+Latency di API Gateway, 99 su 100 entro, ms  3
+Latency di API Gateway, il massimo, ms       3

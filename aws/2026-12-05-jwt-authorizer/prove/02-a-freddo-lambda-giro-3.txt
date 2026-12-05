@@ -1,0 +1,18 @@
+Lambda authorizer, 1 richieste da 1 utenti, 1 alla volta (2026-12-05T14:00:05.471654302Z)
+Richieste                                    1
+  con risposta 200                           1
+Tempo dal client, la mediana, ms             1.590
+Tempo dal client, 99 su 100 entro, ms        1.590
+Tempo dal client, il massimo, ms             1.590
+
+Latency di API Gateway, richieste            1
+Latency di API Gateway, la mediana, ms       1.539
+Latency di API Gateway, 99 su 100 entro, ms  1.539
+Latency di API Gateway, il massimo, ms       1.539
+Invocazioni dell'authorizer                  1
+  rifiutate per il limite (throttle)         0
+  cold start                                 1
+  Init Duration, il massimo, ms              1.364
+Duration, la mediana, ms                     38
+Duration, il massimo, ms                     38
+Durata fatturata in tutto, ms                1.403

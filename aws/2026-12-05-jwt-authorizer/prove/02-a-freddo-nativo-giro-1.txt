@@ -1,0 +1,11 @@
+JWT authorizer, 1 richieste da 1 utenti, 1 alla volta (2026-12-05T14:10:03.991874926Z)
+Richieste                                    1
+  con risposta 200                           1
+Tempo dal client, la mediana, ms             66
+Tempo dal client, 99 su 100 entro, ms        66
+Tempo dal client, il massimo, ms             66
+
+Latency di API Gateway, richieste            1
+Latency di API Gateway, la mediana, ms       16
+Latency di API Gateway, 99 su 100 entro, ms  16
+Latency di API Gateway, il massimo, ms       16

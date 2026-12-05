@@ -1,0 +1,7 @@
+Version: 1.0.1046
+Lambda authorizer java21 con autorizzatore.jar, invocato:
+  The runtime java21 is not supported by this emulator, which runs the Python and node runtimes.
+JWT authorizer nativo, su un'API con risposta fissa:
+  token valido: 500
+  nessun header Authorization: 500
+  stessa risposta senza authorizer: 200
